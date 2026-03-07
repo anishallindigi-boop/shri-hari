@@ -3,6 +3,7 @@ import React, { useState, useEffect } from 'react';
 import { HOSPITAL_DATA } from '../constants';
 import { motion, AnimatePresence } from 'motion/react';
 import { Calendar, HeartPulse, Phone, ShieldCheck, Stethoscope } from 'lucide-react';
+import Link from 'next/link';
 
 const HeroSection = () => {
   return (
@@ -34,10 +35,12 @@ const HeroSection = () => {
               </p>
               
               <div className="flex flex-wrap items-center gap-8">
-                <button className="pill-button bg-hospital-primary text-white px-10 py-6 text-lg shadow-[0_20px_50px_rgba(227,66,38,0.3)] hover:scale-105 active:scale-95 transition-all">
+                <Link href='/contact-us'>
+                <button className="pill-button bg-hospital-primary text-white px-10 py-6 text-lg shadow-[0_20px_50px_rgba(227,66,38,0.3)] hover:scale-105 active:scale-95 transition-all cursor-pointer">
                   Book Appointment
                   <Calendar size={20} />
                 </button>
+                </Link>
                 <a href="tel:+919416708092" className="flex items-center gap-5 group">
                   <div className="w-16 h-16 rounded-full border-2 border-gray-100 flex items-center justify-center group-hover:bg-hospital-primary group-hover:border-hospital-primary group-hover:text-white transition-all duration-500 shadow-xl group-hover:shadow-hospital-primary/40">
                     <Phone size={24} />
@@ -72,7 +75,7 @@ const HeroSection = () => {
           >
             <div className="relative z-10 aspect-[4/5.5] rounded-[5rem] overflow-hidden shadow-[0_50px_100px_rgba(0,0,0,0.1)] border-[20px] border-white">
               <img 
-                src="https://picsum.photos/seed/karnal-hospital/1200/1600" 
+                src="/hospital.jpeg" 
                 alt="Shree Hari Hospital Excellence" 
                 className="w-full h-full object-cover hover:scale-105 transition-transform duration-[2s]"
                 referrerPolicy="no-referrer"

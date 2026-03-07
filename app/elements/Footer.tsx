@@ -1,6 +1,6 @@
 'use client'
 
-import { MapPin, Phone } from "lucide-react";
+import { FacebookIcon, InstagramIcon, MapPin, Phone } from "lucide-react";
 import Link from "next/link";
 
 const Footer = () => {
@@ -34,7 +34,7 @@ const Footer = () => {
             <ul className="space-y-4 text-sm text-white/50">
               <li className="flex items-start gap-3">
                 <MapPin size={16} className="text-hospital-primary shrink-0" />
-                <span>Namaste Chowk, Near Janta Hospital, Karnal, Haryana 132001</span>
+                <span>31, Ashoka Colony, Dyal Singh Colony, Karnal, Haryana 132001</span>
               </li>
               <li className="flex items-center gap-3">
                 <Phone size={16} className="text-hospital-primary shrink-0" />
@@ -45,20 +45,20 @@ const Footer = () => {
 
           <div>
             <h5 className="micro-label !text-white mb-8">Social</h5>
-            <ul className="space-y-4 text-sm text-white/50">
-              {['Instagram', 'Twitter', 'Facebook', 'LinkedIn'].map(item => (
-                <li key={item}><a href="#" className="hover:text-white transition-colors">{item}</a></li>
-              ))}
-            </ul>
+            <div className="flex gap-4">
+<Link href='https://www.facebook.com/profile.php?id=61588277657773#'>  <FacebookIcon/> </Link>
+<Link href='https://www.instagram.com/shreeharihospitalkarnal/?fbclid=IwY2xjawQY6E5leHRuA2FlbQIxMQBicmlkETFlSmVrdnhuQXRGenVXRVdXc3J0YwZhcHBfaWQBMAABHut_3-We7sNn6JRDsorZR7adestCL_I-2Q7W5QkJqFzqlK8Io0O58ecdL8FH_aem_W2nySwH3T3bt6HonRCAhTQ'>  <InstagramIcon/>
+ </Link>
+ </div>
           </div>
         </div>
 
         <div className="pt-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6 text-[10px] font-bold uppercase tracking-widest text-white/20">
           <span>© 2026 Shree Hari Multi-Specialty Hospital. All rights reserved.</span>
-          <div className="flex gap-8">
+          {/* <div className="flex gap-8">
             <span className="hover:text-white cursor-pointer transition-colors">Privacy Policy</span>
             <span className="hover:text-white cursor-pointer transition-colors">Terms of Service</span>
-          </div>
+          </div> */}
         </div>
       </div>
     </footer>

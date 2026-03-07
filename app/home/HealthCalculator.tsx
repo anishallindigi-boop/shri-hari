@@ -66,7 +66,7 @@ const HealthCalculator = () => {
           <div className="relative">
             <div className="aspect-square rounded-[4rem] overflow-hidden shadow-2xl">
               <img 
-                src="https://picsum.photos/seed/health-calc/1000/1000 " 
+                src="/bmi-calculator.jpeg " 
                 alt="Health Monitoring" 
                 className="w-full h-full object-cover"
                 referrerPolicy="no-referrer"

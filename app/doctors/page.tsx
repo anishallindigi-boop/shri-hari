@@ -42,12 +42,12 @@ const page = () => {
               transition={{ delay: idx * 0.05 }}
               className="group relative"
             >
-              <Link href={`/doctors/${doc.name.toLowerCase().replace(/\s+/g, '-')}`}>
+              {/* <Link href={`/doctors/${doc.name.toLowerCase().replace(/\s+/g, '-')}`}> */}
                 <div className="aspect-[3/4] rounded-[2.5rem] overflow-hidden mb-6 relative shadow-sm group-hover:shadow-xl transition-all duration-500">
                   <img 
                     src={doc.image} 
                     alt={doc.name} 
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                    className="w-full h-full object-cover group-hover:scale-105 object-top transition-transform duration-700"
                     referrerPolicy="no-referrer"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-hospital-ink/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
@@ -67,7 +67,7 @@ const page = () => {
                   <p className="text-[10px] font-bold uppercase tracking-widest text-hospital-primary mb-2">{doc.specialty}</p>
                   <p className="text-xs text-gray-400 leading-relaxed line-clamp-1">{doc.qualifications}</p>
                 </div>
-              </Link>
+              {/* </Link> */}
             </motion.div>
           ))}
         </div>

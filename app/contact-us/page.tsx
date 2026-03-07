@@ -39,14 +39,14 @@ const page = () => {
               { 
                 icon: <MapPin size={32} />, 
                 title: "Visit Us", 
-                details: ["Namaste Chowk, Near Janta Hospital", "Karnal, Haryana 132001"],
+                details: ["31, Ashoka Colony, Dyal Singh Colony, Karnal, Haryana 132001"],
                 label: "Main Hospital Campus",
                 color: "bg-hospital-accent"
               },
               { 
                 icon: <Mail size={32} />, 
                 title: "Email Us", 
-                details: ["info@shreeharihospital.com", "appointments@shreeharihospital.com"],
+                details: ["mktshreehari@gmail.com"],
                 label: "General Inquiries",
                 color: "bg-blue-600"
               }

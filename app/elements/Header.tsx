@@ -34,10 +34,10 @@ const Header = () => {
         </Link>
 
         <div className="hidden lg:flex items-center gap-10">
-          <Link href="/#about" className="text-[13px] font-bold uppercase tracking-widest hover:text-hospital-primary transition-colors">About</Link>
+          <Link href="/about-us" className="text-[13px] font-bold uppercase tracking-widest hover:text-hospital-primary transition-colors">About</Link>
           <Link href="/departments" className="text-[13px] font-bold uppercase tracking-widest hover:text-hospital-primary transition-colors">Departments</Link>
           <Link href="/doctors" className="text-[13px] font-bold uppercase tracking-widest hover:text-hospital-primary transition-colors">Doctors</Link>
-          <Link href="/#contact" className="text-[13px] font-bold uppercase tracking-widest hover:text-hospital-primary transition-colors">Contact</Link>
+          <Link href="/contact-us" className="text-[13px] font-bold uppercase tracking-widest hover:text-hospital-primary transition-colors">Contact</Link>
         </div>
 
         <div className="flex items-center gap-6">

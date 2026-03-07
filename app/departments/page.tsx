@@ -15,43 +15,43 @@ const page = () => {
       id: 'brain-spine', 
       title: "Brain & Spine Surgery", 
       desc: "Advanced neurosurgical care for complex brain and spinal conditions using state-of-the-art technology.",
-      image: "https://picsum.photos/seed/neuro/800/600"
+      image: "/brain.jpeg"
     },
     { 
       id: 'orthopedic', 
       title: "Orthopedic Care", 
       desc: "Comprehensive bone and joint care, including robotic joint replacements and sports medicine.",
-      image: "https://picsum.photos/seed/ortho/800/600"
+      image: "/orthopedic.jpeg"
     },
     { 
       id: 'urology', 
       title: "Urology Department", 
       desc: "Expert diagnosis and treatment for urinary tract and male reproductive system conditions.",
-      image: "https://picsum.photos/seed/uro/800/600"
+      image: "/urology.jpeg"
     },
     { 
       id: 'cardiology', 
       title: "Cardiology", 
       desc: "Heart care excellence, from preventive screenings to advanced cardiovascular treatments.",
-      image: "https://picsum.photos/seed/cardio/800/600"
+      image: "/cardiology.jpeg"
     },
     { 
       id: 'dental', 
       title: "Dental Department", 
       desc: "Specialized dental care including periodontics, restorative dentistry, and oral hygiene.",
-      image: "https://picsum.photos/seed/dental/800/600"
+      image: "/dental.jpeg"
     },
     { 
       id: 'gynae', 
       title: "Gynae & Infertility", 
       desc: "Compassionate care for women's health, maternity, and advanced infertility treatments.",
-      image: "https://picsum.photos/seed/gynae/800/600"
+      image: "/gynae.png"
     },
     { 
       id: 'pediatrics', 
       title: "Pediatrics", 
       desc: "Dedicated healthcare for infants, children, and adolescents in a child-friendly environment.",
-      image: "https://picsum.photos/seed/peds/800/600"
+      image: "/pediatrics.jpeg"
     }
   ];
 

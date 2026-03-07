@@ -30,7 +30,7 @@ const Appointment = () => {
                   </div>
                   <div>
                     <div className="micro-label !text-white/40">Our Location</div>
-                    <div className="font-bold">Namaste Chowk, Karnal</div>
+                    <div className="font-bold">31, Ashoka Colony, Dyal Singh Colony, Karnal, Haryana 132001</div>
                   </div>
                 </div>
               </div>

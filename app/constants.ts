@@ -1,7 +1,7 @@
 export const HOSPITAL_DATA = {
   name: "Shree Hari Multi-Specialty Hospital",
   location: "Karnal",
-  address: "31, Ashoka Colony, Opposite Kalpana Chawla Medical College, Karnal",
+  address: "31, Ashoka Colony, Dyal Singh Colony, Karnal, Haryana 132001",
   phones: ["+91 94167 08092", "+91 99919 88809"],
   accreditation: "FULL NABH ACCREDITED HOSPITAL",
   doctors: [
@@ -9,61 +9,61 @@ export const HOSPITAL_DATA = {
       name: "Dr. Ashwani Kumar",
       qualifications: "M.B.B.S., M.S., M.C.H. (AIIMS NEW DELHI)",
       specialty: "Senior Consultant Brain & Spine Surgeon",
-      image: "https://picsum.photos/seed/doc1/400/500"
+      image: "https://hkhospitals.in/wp-content/uploads/2025/04/doctor.png"
     },
     {
       name: "Dr. Sharad Chaudhri",
       qualifications: "MBBS, MS Orthopaedics, FIJR, FASM",
       specialty: "Orthopedic Surgeon (Robotic joint replacement sports injuries)",
-      image: "https://picsum.photos/seed/doc2/400/500"
+      image: "https://hkhospitals.in/wp-content/uploads/2025/04/doctor.png"
     },
     {
       name: "Dr. Tarun Goel",
       qualifications: "M.S(Ortho), D.N.B. (Ortho), MNAMS, AO Spine Fellow",
       specialty: "Ortho & Spine Surgeon",
-      image: "https://picsum.photos/seed/doc3/400/500"
+      image: "/doctors/tarun-goel.jpeg"
     },
     {
       name: "Dr. Sunil Mittal",
       qualifications: "MS(Gen Surgery) M.Ch. (Urology)",
       specialty: "Urology Department",
-      image: "https://picsum.photos/seed/doc4/400/500"
+      image: "/doctors/sunil-mittal.jpeg"
     },
     {
       name: "Dr. Shelly Goel",
       qualifications: "MD Med., DNB Med., (Gold Medalist)",
       specialty: "Physician & Cardiologist",
-      image: "https://picsum.photos/seed/doc5/400/500"
+      image: "/doctors/shelly-goel.jpeg"
     },
     {
       name: "Dr. Aarti Mittal",
       qualifications: "MDS (Periodontics)",
       specialty: "Dental Department",
-      image: "https://picsum.photos/seed/doc6/400/500"
+      image: "/doctors/aarti-mittal.jpeg"
     },
     {
       name: "Dr. Mansi Juneja",
       qualifications: "MD (Obs. Gynae) Infertility Specialist",
       specialty: "Gynae & Infertility",
-      image: "https://picsum.photos/seed/doc7/400/500"
+      image: "https://wockhardthospitals.com/wp-content/uploads/2023/11/4930895-1-1.png"
     },
     {
       name: "Dr. Gurmeet Singh",
       qualifications: "MD Pediatrics Fellowship (FNB) Paeds Critical Care",
       specialty: "Pediatrics & Neonatology",
-      image: "https://picsum.photos/seed/doc8/400/500"
+      image: "/doctors/gurmeet-singh.jpeg"
     },
     {
       name: "Dr. (Prof.) A. K. Sood",
       qualifications: "MD (Med.), FICP, FIACM, FRSM(UK)",
       specialty: "Senior Neurologist",
-      image: "https://picsum.photos/seed/doc9/400/500"
+      image: "https://hkhospitals.in/wp-content/uploads/2025/04/doctor.png"
     },
     {
       name: "Dr. Yash Panwar",
       qualifications: "MBBS, MD Intensivist",
       specialty: "Critical Care Specialist",
-      image: "https://picsum.photos/seed/doc10/400/500"
+      image: "https://hkhospitals.in/wp-content/uploads/2025/04/doctor.png"
     }
   ],
   facilities: {

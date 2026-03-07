@@ -12,53 +12,61 @@ const page = () => {
   const id = params?.id as string;
 
   // Department mapping
-  const deptMap: Record<string, { title: string; icon: React.ReactNode; color: string; facilities: string[] }> = {
+  const deptMap: Record<string, { title: string; icon: React.ReactNode; color: string;image:string; facilities: string[] }> = {
     'brain-spine': {
       title: "Brain & Spine Surgery",
+      
       icon: <Stethoscope size={40} />,
       color: "hospital-primary",
-      facilities: HOSPITAL_DATA.facilities.brainSpine
+      facilities: HOSPITAL_DATA.facilities.brainSpine,
+           image: "/brain.jpeg"
     },
     'orthopedic': {
       title: "Orthopedic Care",
       icon: <HeartPulse size={40} />,
       color: "hospital-red",
+         image: "/orthopedic.jpeg",
       facilities: HOSPITAL_DATA.facilities.orthopedic
     },
     'urology': {
-      title: "Urology Department",
+      title: "Urology",
       icon: <Activity size={40} />,
       color: "hospital-primary",
-      facilities: HOSPITAL_DATA.facilities.urology
+      facilities: HOSPITAL_DATA.facilities.urology,
+          image: "/urology.jpeg"
     },
     'cardiology': {
       title: "Cardiology",
       icon: <HeartPulse size={40} />,
       color: "hospital-red",
-      facilities: HOSPITAL_DATA.facilities.cardiology
+      facilities: HOSPITAL_DATA.facilities.cardiology,
+         image: "/cardiology.jpeg"
     },
     'dental': {
-      title: "Dental Department",
+      title: "Dental",
       icon: <Plus size={40} />,
       color: "hospital-primary",
-      facilities: HOSPITAL_DATA.facilities.dental
+      facilities: HOSPITAL_DATA.facilities.dental,
+            image: "/dental.jpeg"
     },
     'gynae': {
       title: "Gynae & Infertility",
       icon: <HeartPulse size={40} />,
       color: "hospital-accent",
-      facilities: HOSPITAL_DATA.facilities.gynae
+      facilities: HOSPITAL_DATA.facilities.gynae,
+         image: "/gynae.png"
     },
     'pediatrics': {
       title: "Pediatrics",
       icon: <Activity size={40} />,
       color: "hospital-primary",
-      facilities: HOSPITAL_DATA.facilities.pediatrics
+      facilities: HOSPITAL_DATA.facilities.pediatrics,
+          image: "/pediatrics.jpeg"
     }
   };
 
   const dept = deptMap[id || ''] || deptMap['brain-spine'];
-  const { title, icon, color, facilities } = dept;
+  const { title, icon, color, facilities,image } = dept;
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -80,7 +88,7 @@ const page = () => {
 
       <div className="max-w-[1200px] mx-auto px-8 relative z-10">
         <Link 
-          href="/" 
+          href="/departments" 
           className="inline-flex items-center gap-2 text-sm font-bold text-gray-400 hover:text-hospital-primary mb-12 transition-colors"
         >
           <ArrowLeft size={16} />
@@ -128,7 +136,7 @@ const page = () => {
           <div className="space-y-10">
             <div className="rounded-[3rem] overflow-hidden shadow-2xl">
               <img 
-                src={`https://picsum.photos/seed/${id}/600/800`} 
+                src={image} 
                 alt={title} 
                 className="w-full h-auto object-cover" 
                 referrerPolicy="no-referrer" 
