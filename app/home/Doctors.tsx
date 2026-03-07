@@ -59,7 +59,7 @@ const Doctors = () => {
               <motion.div 
                 className="group relative h-full"
               >
-                <Link href={`/doctor/${doc.name.toLowerCase().replace(/\s+/g, '-')}`}>
+                {/* <Link href={`/doctor/${doc.name.toLowerCase().replace(/\s+/g, '-')}`}> */}
                   <div className="aspect-[3/4] rounded-[3rem] overflow-hidden mb-8 relative">
                     <img 
                       src={doc.image} 
@@ -78,7 +78,7 @@ const Doctors = () => {
                     <p className="micro-label !text-hospital-primary mb-4">{doc.specialty}</p>
                     <p className="text-sm text-gray-400 leading-relaxed line-clamp-2">{doc.qualifications}</p>
                   </div>
-                </Link>
+                {/* </Link> */}
               </motion.div>
             </SwiperSlide>
           ))}
