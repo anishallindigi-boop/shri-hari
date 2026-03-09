@@ -42,7 +42,7 @@ const Services = () => {
               <h4 className="text-2xl font-bold mb-4">{s.title}</h4>
               <p className="text-gray-500 mb-8 leading-relaxed text-sm">{s.desc}</p>
               <div className="flex justify-between items-center pt-6 border-t border-gray-50">
-                <Link href={`/department/${s.id}`} className="text-xs font-bold uppercase tracking-widest text-hospital-primary hover:underline">View Department</Link>
+                <Link href={`/departments/${s.id}`} className="text-xs font-bold uppercase tracking-widest text-hospital-primary hover:underline">View Department</Link>
                 <span className="text-xs font-bold text-gray-400">{s.price}</span>
               </div>
             </motion.div>

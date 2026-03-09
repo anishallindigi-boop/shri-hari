@@ -45,13 +45,15 @@ const Header = () => {
             <span className="micro-label">Emergency</span>
             <a href="tel:+919416708092" className="text-sm font-bold">{HOSPITAL_DATA.phones[0]}</a>
           </div>
-          <button className="pill-button bg-hospital-ink text-white hover:bg-hospital-primary">
+          <Link href='/doctors'>
+          <button className="pill-button cursor-pointer bg-hospital-ink text-white hover:bg-hospital-primary">
             Find Doctor
             <UserRound size={16} />
           </button>
           <button onClick={() => setIsMobileMenuOpen(true)} className="lg:hidden p-2 text-hospital-ink">
             <Menu size={28} />
           </button>
+          </Link>
         </div>
       </div>
 

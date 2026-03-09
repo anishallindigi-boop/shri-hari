@@ -125,10 +125,12 @@ const page = () => {
               <div className="relative z-10">
                 <h3 className="text-3xl font-serif italic mb-6">Need a consultation?</h3>
                 <p className="text-white/70 mb-10 max-w-md">Our specialists are available for in-depth consultations and second opinions.</p>
-                <button className="pill-button bg-white text-hospital-primary">
+              <Link href='/contact-us'>
+                <button className="pill-button bg-white text-hospital-primary cursor-pointer">
                   Book an Appointment
                   <ChevronRight size={18} />
                 </button>
+                </Link>
               </div>
             </div>
           </div>
