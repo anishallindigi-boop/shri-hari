@@ -9,13 +9,13 @@ export const HOSPITAL_DATA = {
       name: "Dr. Ashwani Kumar",
       qualifications: "M.B.B.S., M.S., M.C.H. (AIIMS NEW DELHI)",
       specialty: "Senior Consultant Brain & Spine Surgeon",
-      image: "https://hkhospitals.in/wp-content/uploads/2025/04/doctor.png"
+      image: "/doctors/dr-ashvini.jpeg"
     },
     {
       name: "Dr. Sharad Chaudhri",
       qualifications: "MBBS, MS Orthopaedics, FIJR, FASM",
       specialty: "Orthopedic Surgeon (Robotic joint replacement sports injuries)",
-      image: "https://hkhospitals.in/wp-content/uploads/2025/04/doctor.png"
+      image: "/doctors/dr-sharad.jpeg"
     },
     {
       name: "Dr. Tarun Goel",
@@ -45,7 +45,7 @@ export const HOSPITAL_DATA = {
       name: "Dr. Mansi Juneja",
       qualifications: "MD (Obs. Gynae) Infertility Specialist",
       specialty: "Gynae & Infertility",
-      image: "https://wockhardthospitals.com/wp-content/uploads/2023/11/4930895-1-1.png"
+      image: "/doctors/dr-mansi.jpeg"
     },
     {
       name: "Dr. Gurmeet Singh",
@@ -57,13 +57,13 @@ export const HOSPITAL_DATA = {
       name: "Dr. (Prof.) A. K. Sood",
       qualifications: "MD (Med.), FICP, FIACM, FRSM(UK)",
       specialty: "Senior Neurologist",
-      image: "https://hkhospitals.in/wp-content/uploads/2025/04/doctor.png"
+      image: "/doctors/ak-sood.jpeg"
     },
     {
       name: "Dr. Yash Panwar",
       qualifications: "MBBS, MD Intensivist",
       specialty: "Critical Care Specialist",
-      image: "https://hkhospitals.in/wp-content/uploads/2025/04/doctor.png"
+      image: "/doctors/dr-yash.jpeg"
     }
   ],
   facilities: {
