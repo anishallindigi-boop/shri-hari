@@ -37,7 +37,7 @@ export default function AdminLoginPage() {
         <input name="password" required type="password" placeholder="Password" className="w-full rounded-2xl bg-gray-50 px-5 py-4 outline-none focus:ring-2 focus:ring-hospital-primary" />
         <button className="pill-button bg-hospital-primary text-white w-full justify-center">Login</button>
         {error && <p className="text-sm font-semibold text-red-600">{error}</p>}
-        <p className="text-xs text-gray-400">Default: admin / admin123. Change with ADMIN_USERNAME and ADMIN_PASSWORD.</p>
+
       </form>
     </main>
   );
