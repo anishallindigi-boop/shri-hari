@@ -4,6 +4,9 @@ import Link from 'next/link';
 import { getBlogs } from '@/lib/blogs';
 import NewsletterForm from './NewsletterForm';
 
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 const page = async () => {
   const blogs = await getBlogs();
 
