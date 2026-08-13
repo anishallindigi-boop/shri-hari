@@ -1,9 +1,45 @@
 'use client'
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useState } from 'react';
+import { motion } from 'motion/react';
 import { Phone, MapPin, Mail, Clock, MessageSquare, Send, ArrowRight, ShieldCheck, Globe } from 'lucide-react';
 
-const page = () => {
+const ContactUsPage = () => {
+  const [status, setStatus] = useState("");
+
+  async function handleSubmit(
+  event: React.FormEvent<HTMLFormElement>
+) {
+  event.preventDefault();
+
+  // Save form reference BEFORE await
+  const form = event.currentTarget;
+
+  setStatus("Sending...");
+
+  const formData = new FormData(form);
+
+  try {
+    const response = await fetch("/api/contacts", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(Object.fromEntries(formData)),
+    });
+
+    if (response.ok) {
+      form.reset();
+      setStatus("Message sent successfully.");
+    } else {
+      const data = await response.json();
+      setStatus(data.error || "Unable to send message.");
+    }
+  } catch (error) {
+    console.error(error);
+    setStatus("Something went wrong. Please try again.");
+  }
+}
+
   return (
     <div className="pt-32 pb-20 bg-white min-h-screen">
       {/* Hero Section */}
@@ -18,7 +54,7 @@ const page = () => {
             <span className="micro-label !text-hospital-primary mb-6 block">Get in Touch</span>
             <h1 className="editorial-heading text-8xl mb-8">Contact <br /> <span className="text-hospital-primary italic lowercase">our team</span></h1>
             <p className="text-gray-500 text-xl leading-relaxed">
-              Have questions or need to schedule a visit? We're here to help you 24/7. Reach out to us through any of the channels below.
+              Have questions or need to schedule a visit? We&apos;re here to help you 24/7. Reach out to us through any of the channels below.
             </p>
           </motion.div>
         </div>
@@ -93,25 +129,25 @@ const page = () => {
               </div>
               <h2 className="text-4xl font-black text-hospital-accent mb-10 relative z-10">Send us a <span className="text-hospital-primary italic font-serif">message</span></h2>
               
-              <form className="space-y-8 relative z-10">
+              <form onSubmit={handleSubmit} className="space-y-8 relative z-10">
                 <div className="grid md:grid-cols-2 gap-8">
                   <div className="space-y-2">
                     <label className="micro-label">Full Name</label>
-                    <input type="text" className="w-full border-b border-gray-100 py-4 outline-none focus:border-hospital-primary transition-colors bg-transparent" placeholder="John Doe" />
+                    <input name="name" type="text" required className="w-full border-b border-gray-100 py-4 outline-none focus:border-hospital-primary transition-colors bg-transparent" placeholder="John Doe" />
                   </div>
                   <div className="space-y-2">
                     <label className="micro-label">Email Address</label>
-                    <input type="email" className="w-full border-b border-gray-100 py-4 outline-none focus:border-hospital-primary transition-colors bg-transparent" placeholder="john@example.com" />
+                    <input name="email" type="email" required className="w-full border-b border-gray-100 py-4 outline-none focus:border-hospital-primary transition-colors bg-transparent" placeholder="john@example.com" />
                   </div>
                 </div>
                 <div className="grid md:grid-cols-2 gap-8">
                   <div className="space-y-2">
                     <label className="micro-label">Phone Number</label>
-                    <input type="tel" className="w-full border-b border-gray-100 py-4 outline-none focus:border-hospital-primary transition-colors bg-transparent" placeholder="+91 00000 00000" />
+                    <input name="phone" type="tel" required className="w-full border-b border-gray-100 py-4 outline-none focus:border-hospital-primary transition-colors bg-transparent" placeholder="+91 00000 00000" />
                   </div>
                   <div className="space-y-2">
                     <label className="micro-label">Subject</label>
-                    <select className="w-full border-b border-gray-100 py-4 outline-none focus:border-hospital-primary transition-colors bg-transparent">
+                    <select name="subject" required className="w-full border-b border-gray-100 py-4 outline-none focus:border-hospital-primary transition-colors bg-transparent">
                       <option>General Inquiry</option>
                       <option>Appointment Request</option>
                       <option>Feedback</option>
@@ -121,12 +157,13 @@ const page = () => {
                 </div>
                 <div className="space-y-2">
                   <label className="micro-label">Your Message</label>
-                  <textarea rows={4} className="w-full border-b border-gray-100 py-4 outline-none focus:border-hospital-primary transition-colors bg-transparent resize-none" placeholder="How can we help you today?" />
+                  <textarea name="message" rows={4} required className="w-full border-b border-gray-100 py-4 outline-none focus:border-hospital-primary transition-colors bg-transparent resize-none" placeholder="How can we help you today?" />
                 </div>
                 <button className="pill-button bg-hospital-accent text-white w-full justify-center py-6 group">
                   Send Message
                   <Send size={18} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
                 </button>
+                {status && <p className="text-sm font-semibold text-hospital-accent">{status}</p>}
               </form>
             </motion.div>
 
@@ -187,4 +224,4 @@ const page = () => {
   );
 };
 
-export default page;
+export default ContactUsPage;

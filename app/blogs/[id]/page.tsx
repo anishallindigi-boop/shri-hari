@@ -1,16 +1,13 @@
-'use client';
-
 import React from 'react';
-import { useParams, notFound } from 'next/navigation';
+import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
 import { Calendar, User, Clock, ArrowLeft, Share2, Facebook, Twitter, MessageSquare } from 'lucide-react';
-import { BLOG_POSTS } from '../../constants';
+import { getBlogById, getBlogs } from '@/lib/blogs';
 
-const BlogPostPage = () => {
-  const params = useParams();
-  const id = params?.id as string;
-  const post = BLOG_POSTS.find(p => p.id === id);
+const BlogPostPage = async ({ params }: { params: Promise<{ id: string }> }) => {
+  const { id } = await params;
+  const post = await getBlogById(id);
+  const blogs = await getBlogs();
 
   if (!post) {
     notFound();
@@ -78,18 +75,14 @@ const BlogPostPage = () => {
 
       {/* Featured Image */}
       <div className="max-w-[1200px] mx-auto px-8 -mt-20">
-        <motion.div 
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="aspect-[21/9] rounded-[4rem] overflow-hidden shadow-2xl border-[12px] border-white"
-        >
+        <div className="aspect-[21/9] rounded-[4rem] overflow-hidden shadow-2xl border-[12px] border-white">
           <img 
             src={post.image} 
             alt={post.title} 
             className="w-full h-full object-cover"
             referrerPolicy="no-referrer"
           />
-        </motion.div>
+        </div>
       </div>
 
       {/* Article Content */}
@@ -126,7 +119,7 @@ const BlogPostPage = () => {
             <Link href="/blogs" className="text-sm font-black uppercase tracking-widest text-hospital-primary hover:underline">View All</Link>
           </div>
           <div className="grid md:grid-cols-3 gap-8">
-            {BLOG_POSTS.filter(p => p.id !== post.id).slice(0, 3).map((related) => (
+            {blogs.filter(p => p.id !== post.id).slice(0, 3).map((related) => (
               <div key={related.id} className="bg-white p-8 rounded-[3rem] shadow-sm hover:shadow-xl transition-all border border-gray-50">
                 <span className="text-[10px] font-black uppercase tracking-widest text-hospital-primary mb-4 block">{related.category}</span>
                 <h4 className="text-xl font-black text-hospital-accent mb-6 leading-tight hover:text-hospital-primary transition-colors">

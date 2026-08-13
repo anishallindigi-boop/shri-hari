@@ -1,6 +1,6 @@
 'use client'
 import React, { useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 
 import { ShieldCheck, Target, Heart, Award, Users, Building2, Microscope, Stethoscope } from 'lucide-react';
 import Link from 'next/link';

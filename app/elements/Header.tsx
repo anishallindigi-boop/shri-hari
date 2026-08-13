@@ -37,6 +37,7 @@ const Header = () => {
           <Link href="/about-us" className="text-[13px] font-bold uppercase tracking-widest hover:text-hospital-primary transition-colors">About</Link>
           <Link href="/departments" className="text-[13px] font-bold uppercase tracking-widest hover:text-hospital-primary transition-colors">Departments</Link>
           <Link href="/doctors" className="text-[13px] font-bold uppercase tracking-widest hover:text-hospital-primary transition-colors">Doctors</Link>
+          <Link href="/blogs" className="text-[13px] font-bold uppercase tracking-widest hover:text-hospital-primary transition-colors">Blogs</Link>
           <Link href="/contact-us" className="text-[13px] font-bold uppercase tracking-widest hover:text-hospital-primary transition-colors">Contact</Link>
         </div>
 
@@ -75,7 +76,8 @@ const Header = () => {
               <Link href="/#about" onClick={() => setIsMobileMenuOpen(false)} className="text-6xl font-serif italic font-black hover:text-hospital-primary transition-colors">About</Link>
               <Link href="/departments" onClick={() => setIsMobileMenuOpen(false)} className="text-6xl font-serif italic font-black hover:text-hospital-primary transition-colors">Departments</Link>
               <Link href="/doctors" onClick={() => setIsMobileMenuOpen(false)} className="text-6xl font-serif italic font-black hover:text-hospital-primary transition-colors">Doctors</Link>
-              <Link href="/#contact" onClick={() => setIsMobileMenuOpen(false)} className="text-6xl font-serif italic font-black hover:text-hospital-primary transition-colors">Contact</Link>
+              <Link href="/blogs" onClick={() => setIsMobileMenuOpen(false)} className="text-6xl font-serif italic font-black hover:text-hospital-primary transition-colors">Blogs</Link>
+              <Link href="/contact-us" onClick={() => setIsMobileMenuOpen(false)} className="text-6xl font-serif italic font-black hover:text-hospital-primary transition-colors">Contact</Link>
             </div>
           </motion.div>
         )}

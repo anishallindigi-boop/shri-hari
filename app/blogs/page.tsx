@@ -1,29 +1,25 @@
-'use client'
-
 import React from 'react';
-import { motion } from 'framer-motion';
 import { Calendar, User, Clock, ArrowRight, Search, Mail } from 'lucide-react';
-import { BLOG_POSTS } from '../constants';
 import Link from 'next/link';
+import { getBlogs } from '@/lib/blogs';
+import NewsletterForm from './NewsletterForm';
 
-const page = () => {
+const page = async () => {
+  const blogs = await getBlogs();
+
   return (
     <div className="pt-32 pb-20 bg-white min-h-screen">
       {/* Hero Section */}
       <section className="relative py-20 overflow-hidden">
         <div className="absolute top-0 right-0 w-1/3 h-full bg-hospital-primary/5 -skew-x-12 transform origin-top-right" />
         <div className="max-w-[1400px] mx-auto px-8 relative z-10">
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="max-w-3xl"
-          >
+          <div className="max-w-3xl">
             <span className="micro-label !text-hospital-primary mb-6 block">Health Insights</span>
             <h1 className="editorial-heading text-8xl mb-8">Medical <br /> <span className="text-hospital-primary italic lowercase">knowledge base</span></h1>
             <p className="text-gray-500 text-xl leading-relaxed">
               Stay informed with the latest medical advancements, health tips, and hospital news from our expert medical team.
             </p>
-          </motion.div>
+          </div>
         </div>
       </section>
 
@@ -57,16 +53,18 @@ const page = () => {
       <section className="py-12">
         <div className="max-w-[1400px] mx-auto px-8">
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-12">
-            {BLOG_POSTS.map((post, i) => (
-              <motion.article 
+            {!blogs.length && (
+              <div className="md:col-span-2 lg:col-span-3 rounded-[3rem] bg-gray-50 p-12 text-center">
+                <h2 className="text-3xl font-black text-hospital-accent">No blogs published yet</h2>
+                <p className="text-gray-500 mt-3">New hospital updates will appear here after the admin publishes them.</p>
+              </div>
+            )}
+            {blogs.map((post) => (
+              <article 
                 key={post.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: i * 0.1 }}
-                viewport={{ once: true }}
                 className="group flex flex-col h-full"
               >
-                <Link href={`/s/${post.id}`} className="block aspect-[16/10] rounded-[3rem] overflow-hidden mb-8 relative">
+                <Link href={`/blogs/${post.id}`} className="block aspect-[16/10] rounded-[3rem] overflow-hidden mb-8 relative">
                   <img 
                     src={post.image} 
                     alt={post.title} 
@@ -110,7 +108,7 @@ const page = () => {
                     <ArrowRight size={20} />
                   </Link>
                 </div>
-              </motion.article>
+              </article>
             ))}
           </div>
         </div>
@@ -126,16 +124,7 @@ const page = () => {
             <div className="relative z-10 max-w-2xl">
               <h2 className="editorial-heading text-6xl mb-8">Subscribe to our <br /> <span className="text-hospital-primary italic lowercase">newsletter</span></h2>
               <p className="text-white/60 text-lg mb-10">Get the latest health tips and hospital updates delivered directly to your inbox every month.</p>
-              <form className="flex flex-col sm:flex-row gap-4">
-                <input 
-                  type="email" 
-                  placeholder="Your email address" 
-                  className="flex-1 px-8 py-5 rounded-full bg-white/10 border border-white/10 focus:outline-none focus:border-hospital-primary transition-colors text-white placeholder:text-white/30"
-                />
-                <button className="pill-button bg-hospital-primary text-white justify-center py-5">
-                  Subscribe Now
-                </button>
-              </form>
+              <NewsletterForm />
             </div>
           </div>
         </div>

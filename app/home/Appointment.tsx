@@ -1,8 +1,49 @@
 'use client';
+import { useState } from "react";
 import { Phone, MapPin, Calendar, ArrowRight } from "lucide-react";
 
 
 const Appointment = () => {
+  const [status, setStatus] = useState("");
+
+ async function handleSubmit(
+    event: React.FormEvent<HTMLFormElement>
+  ) {
+    event.preventDefault();
+
+    // Save form reference BEFORE the await
+    const form = event.currentTarget;
+
+    setStatus("Submitting...");
+
+    const formData = new FormData(form);
+
+    try {
+      const response = await fetch("/api/appointments", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(Object.fromEntries(formData)),
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        form.reset();
+        setStatus("Appointment request sent successfully.");
+      } else {
+        setStatus(
+          data.error || "Unable to submit appointment."
+        );
+      }
+    } catch (error) {
+      console.error("Appointment submission error:", error);
+      setStatus("Something went wrong. Please try again.");
+    }
+  }
+
+
   return (
     <section id="contact" className="py-32 bg-white">
       <div className="max-w-[1400px] mx-auto px-8">
@@ -40,23 +81,23 @@ const Appointment = () => {
               <div className="absolute -top-6 -right-6 w-20 h-20 bg-hospital-primary rounded-3xl flex items-center justify-center text-white shadow-xl">
                 <Calendar size={32} />
               </div>
-              <form className="space-y-6">
+              <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="space-y-2">
                   <label className="micro-label">Full Name</label>
-                  <input type="text" className="w-full border-b border-gray-100 py-3 outline-none focus:border-hospital-primary transition-colors" placeholder="John Doe" />
+                  <input name="name" type="text" required className="w-full border-b border-gray-100 py-3 outline-none focus:border-hospital-primary transition-colors" placeholder="John Doe" />
                 </div>
                 <div className="space-y-2">
                   <label className="micro-label">Phone Number</label>
-                  <input type="tel" className="w-full border-b border-gray-100 py-3 outline-none focus:border-hospital-primary transition-colors" placeholder="+91 00000 00000" />
+                  <input name="phone" type="tel" required className="w-full border-b border-gray-100 py-3 outline-none focus:border-hospital-primary transition-colors" placeholder="+91 00000 00000" />
                 </div>
                 <div className="grid grid-cols-2 gap-6">
                   <div className="space-y-2">
                     <label className="micro-label">Date</label>
-                    <input type="date" className="w-full border-b border-gray-100 py-3 outline-none focus:border-hospital-primary transition-colors" />
+                    <input name="date" type="date" required className="w-full border-b border-gray-100 py-3 outline-none focus:border-hospital-primary transition-colors" />
                   </div>
                   <div className="space-y-2">
                     <label className="micro-label">Department</label>
-                    <select className="w-full border-b border-gray-100 py-3 outline-none focus:border-hospital-primary transition-colors bg-transparent">
+                    <select name="department" required className="w-full border-b border-gray-100 py-3 outline-none focus:border-hospital-primary transition-colors bg-transparent">
                       <option>General Medicine</option>
                       <option>Brain & Spine</option>
                       <option>Orthopedic</option>
@@ -67,6 +108,7 @@ const Appointment = () => {
                   Schedule Appointment
                   <ArrowRight size={18} />
                 </button>
+                {status && <p className="text-sm font-semibold text-hospital-accent">{status}</p>}
               </form>
             </div>
           </div>

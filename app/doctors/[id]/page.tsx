@@ -3,7 +3,7 @@
 import React, { useEffect } from 'react';
 import { useParams, notFound } from 'next/navigation';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 import { ArrowLeft, Phone, Calendar, Award, ShieldCheck, Star } from 'lucide-react';
 import { HOSPITAL_DATA } from '../../constants';
 

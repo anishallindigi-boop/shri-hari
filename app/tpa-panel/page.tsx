@@ -1,6 +1,6 @@
 'use client'
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 import { ShieldCheck, CreditCard, CheckCircle2, Info, ArrowRight, Building2, HeartPulse, Phone } from 'lucide-react';
 
 const page = () => {
